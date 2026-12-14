@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot Cat Mood Simulator</title> 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: "Fredoka", "Comic Sans MS", system-ui, sans-serif; text-align: center; margin-top: 3rem; }
+    #face { font-size: 4rem; margin: 1rem; }
+    button { font-family: inherit; font-size: 1.1rem; margin: 0.25rem; padding: 0.5rem 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Web-Lychee</h1>
+  <div id="face"></div>
+  <p id="message"></p>
+  <div id="controls"></div>
+  <p><small>State machine written in C, running as WebAssembly.</small></p>
+
+  <script src="cat.js"></script>
+  <script>
+    // The ids must match the order of the Event enum in cat.h
+    const EVENTS = [
+      { id: 0, label: "Pet" },
+      { id: 1, label: "Loud noise" },
+      { id: 2, label: "Wait" },
+    ];
+
+    Module.onRuntimeInitialized = () => {
+      const reset   = Module.cwrap("cat_reset",   "number", []);
+      const step    = Module.cwrap("cat_step",    "number", ["number"]);
+      const face    = Module.cwrap("cat_face",    "string", ["number"]);
+      const message = Module.cwrap("cat_message", "string", ["number"]);
+
+      function show(state) {
+        document.getElementById("face").textContent = face(state);
+        document.getElementById("message").textContent = message(state);
+      }
+
+      const controls = document.getElementById("controls");
+      EVENTS.forEach(e => {
+        const b = document.createElement("button");
+        b.textContent = e.label;
+        b.onclick = () => show(step(e.id));
+        controls.appendChild(b);
+      });
+      const resetButton = document.createElement("button");
+      resetButton.textContent = "Reset";
+      resetButton.onclick = () => show(reset());
+      controls.appendChild(resetButton);
+      show(reset());
+    };
+  </script>
+</body>
+</html>

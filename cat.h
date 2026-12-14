@@ -1,7 +1,7 @@
 #ifndef CAT_H
 #define CAT_H
 
-typedef enum { IDLE, HAPPY, STARTLED, SLEEPY, GRUMPY, NUM_STATES } State;
+typedef enum { IDLE, HAPPY, STARTLED, SAD, GRUMPY, NUM_STATES } State;
 typedef enum { PET, LOUD, WAIT, NUM_EVENTS } Event;
 
 int         cat_reset(void);            // go back to IDLE, return the state
