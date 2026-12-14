@@ -9,13 +9,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
   <style>
     body { font-family: "Fredoka", "Comic Sans MS", system-ui, sans-serif; text-align: center; margin-top: 3rem; }
-    #face { font-size: 4rem; margin: 1rem; }
+    
     button { font-family: inherit; font-size: 1.1rem; margin: 0.25rem; padding: 0.5rem 1rem; }
   </style>
 </head>
 <body>
   <h1>Web-Lychee</h1>
-  <div id="face"></div>
+  <svg id="cat" viewBox="0 0 300 340" width="260" style="max-width:80%;height:auto" role="img" aria-label="A cartoon cat">
+    <path d="M212 285 C285 285 292 215 258 188" fill="none" stroke="#7a4a1c" stroke-width="30" stroke-linecap="round"/>
+    <path d="M212 285 C285 285 292 215 258 188" fill="none" stroke="#f0a24e" stroke-width="22" stroke-linecap="round"/>
+    <g stroke="#7a4a1c" stroke-width="4" stroke-linejoin="round">
+      <ellipse cx="150" cy="250" rx="82" ry="75" fill="#f4b266"/>
+      <ellipse cx="150" cy="268" rx="46" ry="48" fill="#fde3bf" stroke="none"/>
+      <ellipse cx="116" cy="322" rx="27" ry="14" fill="#f4b266"/>
+      <ellipse cx="184" cy="322" rx="27" ry="14" fill="#f4b266"/>
+      <polygon points="86,78 84,12 138,46" fill="#f4b266"/>
+      <polygon points="214,78 216,12 162,46" fill="#f4b266"/>
+      <polygon points="98,62 97,30 126,48" fill="#f7a8b8" stroke="none"/>
+      <polygon points="202,62 203,30 174,48" fill="#f7a8b8" stroke="none"/>
+      <circle cx="150" cy="112" r="72" fill="#f4b266"/>
+    </g>
+    <g stroke="#7a4a1c" stroke-width="3" stroke-linecap="round">
+      <line x1="80" y1="116" x2="44" y2="108"/>
+      <line x1="80" y1="128" x2="44" y2="132"/>
+      <line x1="220" y1="116" x2="256" y2="108"/>
+      <line x1="220" y1="128" x2="256" y2="132"/>
+    </g>
+      <text id="face" x="150" y="112" text-anchor="middle" dominant-baseline="central" font-size="58" font-weight="600" fill="#3b2412" transform="rotate(90 150 112)"></text>
+  </svg>
   <p id="message"></p>
   <div id="controls"></div>
   <p><small>State machine written in C, running as WebAssembly.</small></p>
