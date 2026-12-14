@@ -11,7 +11,7 @@ static const State next_state[NUM_STATES][NUM_EVENTS] = {
 };
 
 static const char *faces[NUM_STATES] = {
-    ":/",  // IDLE
+    ":3",  // IDLE
     ":D",  // HAPPY
     ":o", //Startled
     ":(", //Sad
